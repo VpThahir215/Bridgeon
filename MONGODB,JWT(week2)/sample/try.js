@@ -19,7 +19,7 @@ while(i<j){
         j--
     }
 }
-console.log(arr)
+console.log(arr,"this is array .")
 }
 
 test(arr,target)
