@@ -1,5 +1,6 @@
 import User from "../crudModel.js/crudModel.js"
-import { getUser,postUser,updateUser,deleteUser  } from "../crudService.js/crudService.js"
+import { getUser,postUser,updateUser,deleteUser,registerService  } from "../crudService.js/crudService.js"
+import bcrypt from 'bcrypt'
 
 export const crudUser=async(req,res)=>{
     try{
@@ -73,4 +74,30 @@ export const userDelete=async(req,res)=>{
           
         })
     }
+}
+export const registerController=async (req,res)=>{
+    const {name,email,password}=req.body
+    const hashPassword=await bcrypt.hash(password,10)
+    console.log("HashedPassword",hashPassword)  
+   try{
+        const user= await registerService(name,email,hashPassword)
+        res.json({
+            succes:true,
+            message:"Your login success",
+            data:user
+        })
+   }
+   catch(error){
+      console.log(error.message)
+         if (error.code === 11000) {
+            return res.status(409).json({
+                success: false,
+                message: "Email already exists"
+            })
+        }
+      res.json({
+        succes:false,
+        message:error.message
+      })
+   }
 }

@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import User from "../crudModel.js/crudModel.js";
-
+import authUser from "../crudModel.js/auth.js";
 export const getUser=async ()=>{
     const user=await User.find()
     return user
@@ -20,4 +20,9 @@ export const deleteUser=async (id)=>{
     const user =await User.findByIdAndDelete(id)
     return user
 
+}
+export const registerService=async (name,email,password)=>{
+    
+     const user=await authUser.create({name:name,email:email,password:password})
+     return user
 }
