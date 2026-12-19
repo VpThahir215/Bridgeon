@@ -82,3 +82,17 @@ user1.name="felix"
 user1.name="felix"
 user2.result=false
 console.log(user1,user2,company)
+
+interface Bike {
+    name:string;
+    price:number;
+}
+interface Car extends Bike{
+    model:string;
+}
+const Car={
+    name:"BMW",
+    price:100000,
+    model:"X5"
+}
+console.log(Car)
