@@ -96,3 +96,67 @@ const Car={
     model:"X5"
 }
 console.log(Car)
+
+type mobile={
+    name:string;
+    price:number;
+}
+type tablet=mobile & {
+    color:string;
+}
+
+const phone:tablet={
+    name:"iPhone",
+    price:999,
+    color:"Black"
+}
+
+console.log(phone)
+type focuse=boolean | number
+let val:focuse=true
+interface focuse2{name:boolean | number}
+
+
+let price:[number,boolean,string];
+price=[999,true,"Black"];
+console.log(price)
+
+function display<T extends number |boolean |string>(value:T):T{
+    return value
+}
+
+console.log(display<string>("Rono"))
+console.log(display<number>(23))
+console.log(display<boolean>(true))
+
+
+type college={
+    name:string;
+    place:string;
+    distikt:string;
+    state:string;
+}
+type degree=Pick<college,"name" | "place">
+let degree1:degree={
+    name:"Skillllvercity",
+    place:"Malappuram"
+}
+console.log(degree1)
+
+type Ball=Record<string,number>
+let brazuka:Ball={
+    "size":5,
+    "color":4
+}
+
+function add(value1:number,value2:number):number{
+    return value1 + value2;
+}
+console.log(add(5,6))   
+let Result:ReturnType<typeof add>
+Result=9
+console.log(Result)
+
+type addParams=Parameters<typeof add>
+let params:addParams=[5,6]
+console.log(params)

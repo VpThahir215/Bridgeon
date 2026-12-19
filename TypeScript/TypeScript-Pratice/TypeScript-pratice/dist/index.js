@@ -64,6 +64,47 @@ const company = {
     place: "Bangladesh"
 };
 user1.name = "felix";
+user1.name = "felix";
 user2.result = false;
 console.log(user1, user2, company);
+const Car = {
+    name: "BMW",
+    price: 100000,
+    model: "X5"
+};
+console.log(Car);
+const phone = {
+    name: "iPhone",
+    price: 999,
+    color: "Black"
+};
+console.log(phone);
+let val = true;
+let price;
+price = [999, true, "Black"];
+console.log(price);
+function display(value) {
+    return value;
+}
+console.log(display("Rono"));
+console.log(display(23));
+console.log(display(true));
+let degree1 = {
+    name: "Skillllvercity",
+    place: "Malappuram"
+};
+console.log(degree1);
+let brazuka = {
+    "size": 5,
+    "color": 4
+};
+function add(value1, value2) {
+    return value1 + value2;
+}
+console.log(add(5, 6));
+let Result;
+Result = 9;
+console.log(Result);
+let params = [5, 6];
+console.log(params);
 //# sourceMappingURL=index.js.map
