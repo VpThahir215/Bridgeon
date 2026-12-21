@@ -160,3 +160,56 @@ console.log(Result)
 type addParams=Parameters<typeof add>
 let params:addParams=[5,6]
 console.log(params)
+
+
+class Bike{
+     property:string;
+    price:number
+    constructor(property:string,price:number){
+        this.property=property;
+        this.price=price;
+    }
+}
+let Bike1= new Bike ("Himalayan",2500)
+Bike1.property="Himalayn 450"
+console.log(Bike1)
+
+class SportsBike{
+    start(){
+        console.log("Bike Started..");
+        
+    }
+}
+
+class SportsCar{
+    start(){
+        console.log("Car Started..");
+        
+    }
+}
+
+function operate(vichle:SportsBike|SportsCar){
+       if(vichle instanceof SportsBike){
+        vichle.start()
+       }else{
+        vichle.start()
+       }
+}
+const fortunor=new SportsCar
+const Himalayan450=new SportsBike
+operate(Himalayan450)
+
+function isString(value:unknown): value is string{
+    return typeof value==="string"
+}
+
+function displayOne(value: string | number) {
+    if (isString(value)) {
+        console.log(value.toUpperCase());
+    } else {
+        console.log(value * 2);
+    }
+}
+
+displayOne("hello");
+// display(10);
