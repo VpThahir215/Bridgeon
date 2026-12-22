@@ -1,6 +1,12 @@
 import User from "../crudModel.js/crudModel.js"
-import { getUser,postUser,updateUser,deleteUser,registerService  } from "../crudService.js/crudService.js"
+import { getUser,postUser,updateUser,deleteUser,registerService,loginService  } from "../crudService.js/crudService.js"
 import bcrypt from 'bcrypt'
+
+const cookieOptions={
+    httpOnly:true,
+    secure:false,
+    sameSite:'lax'
+}
 
 export const crudUser=async(req,res)=>{
     try{
@@ -19,6 +25,7 @@ export const createUser=async (req,res)=>{
     const {name,place}=req.body
     try{
         const user=await postUser(name,place)
+        
         res.json({
             success:true,
             message:'Create new user',
@@ -100,4 +107,32 @@ export const registerController=async (req,res)=>{
         message:error.message
       })
    }
+}
+export const loginController=async (req,res)=>{
+    const {email,password}=req.body
+  
+    try{
+
+        const user=await loginService(email,password)
+        if(!user){
+            throw new Error("not user found")
+        }
+        res.cookie("AccessToken",user.accessToken,{
+            ...cookieOptions,
+            maxAge:60*1000
+        })
+        res.json({
+            succes:true,
+            message:"Login successfull",
+            data:user.accessToken
+            
+        })
+    }
+    catch(error){
+         res.json({
+            succes:false,
+            message:error.message,
+            
+        })
+    }
 }
